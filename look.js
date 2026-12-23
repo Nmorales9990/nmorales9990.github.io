@@ -153,14 +153,22 @@
   if (framed) R.setAttribute("data-framed", "");
 
   /* the picture, with the app's own title and line under it, and the long note folded away */
-  function dress() {
-    var h = document.querySelector(".wrap h1"); if (!h) return;
-    var sub = h.nextElementSibling, box = document.createElement("section"), say = document.createElement("div");
-    box.className = "look-hero"; say.className = "look-say"; box.innerHTML = Art(ID); h.parentNode.insertBefore(box, h); box.appendChild(say); say.appendChild(h); if (sub && sub.classList.contains("sub")) say.appendChild(sub);
-    var note = document.querySelector(".wrap > .privacy-note"); if (note) { var d = document.createElement("details"), s = document.createElement("summary"); d.className = "look-note"; var bar = document.querySelector(".wrap > .edit-toolbar");
-      s.textContent = bar ? "About the data, backup and reset" : "About the data in this app"; note.parentNode.insertBefore(d, note); d.appendChild(s); d.appendChild(note); if (bar) d.appendChild(bar); }
+  var done = false;
+  function hero() { /* as soon as the title is there, so nothing jumps while the rest loads */
+    var h = document.querySelector(".wrap h1"), sub = h && h.nextElementSibling; if (done || !sub) return done;
+    var box = document.createElement("section"), say = document.createElement("div"); done = true;
+    box.className = "look-hero"; say.className = "look-say"; box.innerHTML = Art(ID); h.parentNode.insertBefore(box, h); box.appendChild(say); say.appendChild(h); if (sub.classList.contains("sub")) say.appendChild(sub);
+    return done;
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", dress); else dress();
+  function fold() {
+    var note = document.querySelector(".wrap > .privacy-note"), bar = document.querySelector(".wrap > .edit-toolbar"); if (!note) return;
+    var d = document.createElement("details"), s = document.createElement("summary"); d.className = "look-note"; s.textContent = bar ? "About the data, backup and reset" : "About the data in this app";
+    note.parentNode.insertBefore(d, note); d.appendChild(s); d.appendChild(note); if (bar) d.appendChild(bar);
+  }
+  if (document.readyState === "loading") {
+    var see = new MutationObserver(function () { if (hero()) see.disconnect(); }); see.observe(R, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", function () { see.disconnect(); hero(); fold(); });
+  } else { hero(); fold(); }
 
   /* swiping. On the main page the deck moves; on its own the app opens the next one there. Inside another site: hub-link.js does it */
   if (framed && !ours) return;
