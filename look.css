@@ -1,0 +1,80 @@
+/* look.css - one look for all the apps on this site. Loads after the app's own styles and uses the same names (--bg, --surface, --accent ...).
+   look.js puts data-look="<color>" on <html>. Without it, nothing here applies and the app keeps its own look. */
+@font-face{font-family:"Sora";font-weight:800;font-display:swap;src:url(fonts/sora-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Sora";font-weight:800;font-display:swap;src:url(fonts/sora-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(fonts/dm-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(fonts/dm-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(fonts/dm-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root[data-look]{color-scheme:light dark;--a:#1f9d55;--a2:#9be7a0;--a3:#06301a;--on:#fff;
+--btn:color-mix(in srgb,var(--a) 74%,#000);
+--bg:light-dark(#eceff5,#0a0e15);--surface:light-dark(#fff,#131924);--border:light-dark(#d5dbe8,#263042);--text:light-dark(#0e1624,#eef1f7);--text-dim:light-dark(#4d586d,#a3afc3);
+--accent:light-dark(color-mix(in srgb,var(--a) 62%,#000),color-mix(in srgb,var(--a) 50%,#fff));--accent-dim:color-mix(in srgb,var(--a) 17%,var(--surface));--radius:16px}
+:root[data-look][data-theme=light]{color-scheme:light}:root[data-look][data-theme=dark]{color-scheme:dark}
+:root[data-look=red]{--a:#d92b3a;--a2:#ff8a5c;--a3:#3d0a14}:root[data-look=orange]{--a:#f0741a;--a2:#ffc15a;--a3:#3f1a04}
+:root[data-look=gold]{--a:#e0a100;--a2:#ffe27a;--a3:#3a2a00;--btn:#ffd35c;--on:#251500}
+:root[data-look=blue]{--a:#1f8fe0;--a2:#8fd8ff;--a3:#04243f}:root[data-look=indigo]{--a:#4b49d6;--a2:#a5a8ff;--a3:#0d0c3b}:root[data-look=violet]{--a:#9a3fd1;--a2:#f0b3ff;--a3:#270a3d}
+
+[data-look] body{font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+[data-look] .wrap{max-width:1120px;padding:12px 14px 48px}
+[data-look] :is(h1,h2,h3){font-family:Sora,"DM Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.015em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+[data-look] .wrap :is(h2,h3){color:var(--text);text-transform:none}
+[data-look] :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* the picture */
+.look-hero{border-radius:28px;overflow:hidden;color:#fff;margin:0 0 14px;background-color:var(--a3);background-image:radial-gradient(60% 50% at 10% 0%,color-mix(in srgb,var(--a2) 32%,transparent),transparent 72%),radial-gradient(56% 60% at 96% 50%,color-mix(in srgb,var(--a) 46%,transparent),transparent 72%)}
+.look-hero .art{display:block;width:100%;height:auto;aspect-ratio:800/260;min-height:158px;max-height:300px}
+.look-say{padding:16px 20px 20px}
+[data-look] .look-say h1{font-size:clamp(25px,6vw,36px);margin:0 0 6px;color:#fff}
+[data-look] .look-say .sub{color:#fff;opacity:.92;font-size:16.5px;margin:0;max-width:64ch}
+.look-say kbd{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.look-note{margin:0 0 14px;font-size:14.5px;color:var(--text-dim)}
+.look-note summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600}.look-note summary::before{content:"🔒"}.look-note summary::after{content:"+";margin-left:auto;font-size:20px}.look-note[open] summary::after{content:"–"}
+[data-look] .privacy-note{font-size:14.5px;border-radius:16px;margin:0 0 6px;padding:12px 14px}
+[data-look] .wrap>.note{font-size:14.5px;border-radius:16px;padding:12px 14px}
+
+/* the bar on top, when an app is opened on its own */
+[data-look] #kb-app-nav{background:#0c2a20!important;background:linear-gradient(90deg,#06301a,#0a4a4c)!important;border:0!important;font:600 15px/1.3 "DM Sans",system-ui,sans-serif!important;padding:8px 10px!important;gap:8px!important}
+[data-look] #kb-app-nav>a,[data-look] #kb-apps-btn,[data-look] #kb-theme-btn{min-height:44px!important;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px!important;border:1px solid rgba(255,255,255,.2)!important;background:rgba(255,255,255,.1)!important;color:#fff!important;padding:6px 14px!important;font:700 15px/1.2 "DM Sans",system-ui,sans-serif!important}
+[data-look] #kb-apps-btn{background:#ffd35c!important;color:#251500!important;border-color:transparent!important}
+[data-look] #kb-apps-menu{border-radius:18px!important;max-width:calc(100vw - 24px)}[data-look] #kb-apps-menu a,[data-look] #kb-apps-menu span{padding:.6rem .7rem!important;font-size:15px!important}
+@media(max-width:560px){[data-look] #kb-current-app{display:none}}
+
+/* page tabs: a row of pills you can push sideways */
+[data-look] .wrap :is(nav.top,.tabs,.top-nav){display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;border:0;padding:2px;margin:0 0 14px}
+[data-look] .wrap :is(nav.top,.tabs,.top-nav)::-webkit-scrollbar{display:none}
+[data-look] .wrap :is(nav.top a,.tabs>*,.top-nav>*){flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:700 15px/1.2 "DM Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:0}
+[data-look] .wrap :is(nav.top a,.tabs>*,.top-nav>*):hover{border-color:var(--accent);color:var(--text)}
+[data-look] .wrap :is(nav.top a,.tabs>*,.top-nav>*).active{background:var(--btn);color:var(--on);border-color:transparent}
+
+/* buttons and fields a thumb can hit */
+[data-look] .wrap :is(.btn,button:not([class]),button.secondary,button.primary,button.outline){min-height:44px;border-radius:14px;padding:9px 16px;font:700 15px/1.25 "DM Sans",system-ui,sans-serif}
+[data-look] .wrap :is(.btn.small,.row-actions button,button.small){min-height:40px;padding:7px 12px;font-size:14px}
+[data-look] .wrap :is(.btn.primary,button.primary){background:var(--btn);color:var(--on);border-color:transparent}
+[data-look] .wrap :is(.btn.primary,button.primary):hover{color:var(--on);filter:brightness(1.08)}
+[data-look] .wrap :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea){min-height:44px;border-radius:14px;border-color:light-dark(#a9b4c8,#46536b);padding:9px 13px;font-size:16px;font-family:inherit;max-width:100%}
+[data-look] .wrap :is(input[type=checkbox],input[type=radio]){width:20px;height:20px;accent-color:var(--a)}[data-look] .wrap input[type=range]{accent-color:var(--a);min-height:32px}
+[data-look] .wrap :is(.pill,.chip){min-height:38px;display:inline-flex;align-items:center;padding:6px 14px;font-size:14.5px;font-weight:600}
+[data-look] .wrap :is(.pill,.chip).active{background:var(--btn);color:var(--on);border-color:transparent}
+[data-look] .wrap .tag{font-size:13.5px;font-weight:600;padding:3px 11px}
+
+/* cards */
+[data-look] .wrap :is(.stat-card,.entity,.tool-card,.calc-card,.step-card,.quiz-card,.info-card,.kanban-col,.kanban-card,.entry,.edit-panel,.item-form,.result,.reading-pane,.phase-tile,.chart-wrap,.stat,.scenario){border-radius:20px}
+[data-look] .wrap :is(.kanban-card,.edit-panel,.scenario){border-radius:16px}
+[data-look] .wrap :is(.stat-card,.stat,.quiz-card,.phase-tile){background:color-mix(in srgb,var(--a) 9%,var(--surface));border-color:color-mix(in srgb,var(--a) 30%,transparent)}
+[data-look] .wrap .stat-card .num{font-family:Sora,"DM Sans",sans-serif;font-weight:800;letter-spacing:-.02em}
+[data-look] .wrap .bar-track{height:14px;border-radius:99px;background:light-dark(#e1e6f0,#263146);overflow:hidden}[data-look] .wrap .bar-fill{height:100%;border-radius:99px}
+[data-look] .wrap .avatar{background:color-mix(in srgb,var(--a) 25%,var(--surface));color:var(--text)}
+/* status colors you can read on their own soft background, in light and dark */
+:root[data-look]{--g:light-dark(#17703f,#6fe3a5);--y:light-dark(#8a5000,#fbc54a);--r:light-dark(#a3182a,#ffb3bf);--ok:var(--g);--good:var(--g);--success:var(--g);--io-in:var(--g);--warn:var(--y);--star:var(--y);--io-out:var(--y);--bad:var(--r);--danger:var(--r)}
+[data-look] .wrap .badge:not([class*=low],[class*=expir]){color:var(--text)!important}
+/* apps where every plain button is the main button */
+[data-look][data-solid] .wrap .btn:not(.secondary,.outline,.danger-outline,.danger){background:var(--btn);color:var(--on);border-color:transparent}
+[data-look][data-solid] .wrap .btn.danger{background:light-dark(#a3182a,#ffb3bf);color:light-dark(#fff,#3d0a14)}
+/* wide things scroll inside themselves, never the page */
+[data-look] .wrap .kanban>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:720px){[data-look] .wrap table{display:block;overflow-x:auto;max-width:100%}[data-look] .wrap .kanban{grid-template-columns:minmax(0,1fr)}}
+[data-look] .wrap .check{min-width:44px;min-height:44px;font-size:22px;padding:0}
+@media (prefers-reduced-motion:reduce){[data-look] *{animation:none!important;transition:none!important}}

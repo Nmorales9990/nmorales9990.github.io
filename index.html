@@ -1,252 +1,138 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kareem Bullard — App Portfolio</title>
-<meta name="description" content="A portfolio of small, self-contained apps — systems catalogs, calculators, quizzes, and dashboards — all live on GitHub Pages.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kareem Bullard, 20 small apps</title>
+<meta name="description" content="20 small apps by Kareem Bullard: dashboards, planners, quizzes and calculators. They all run in your browser. Swipe through them.">
+<meta property="og:title" content="Kareem Bullard, 20 small apps">
+<meta property="og:description" content="Dashboards, planners, quizzes and calculators that run right in your browser. Swipe through them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kareembullard.github.io/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kit.css">
 <style>
-  :root {
-    --bg: #f7f8fa; --surface: #ffffff; --border: #e2e5ea; --text: #1a1d23; --text-dim: #6b7280;
-    --accent: #2563eb; --accent-dim: #dbeafe; --radius: 12px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1115; --surface: #181b21; --border: #2a2e37; --text: #e5e7eb; --text-dim: #9aa1ad; --accent: #60a5fa; --accent-dim: #1e3a5f; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  header.hero { text-align: center; margin-bottom: 2.5rem; }
-  header.hero h1 { font-size: 2rem; margin: 0 0 .4rem; }
-  header.hero p { color: var(--text-dim); font-size: 1.02rem; max-width: 620px; margin: 0 auto; }
-  header.hero .links { margin-top: 1rem; display: flex; gap: 1rem; justify-content: center; font-size: .9rem; }
-  header.hero .links a { color: var(--accent); text-decoration: none; }
-  header.hero .links a:hover { text-decoration: underline; }
-
-  .search-bar { max-width: 480px; margin: 0 auto 1rem; position: relative; }
-  .search-bar input { width: 100%; padding: .65rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: .92rem; font-family: inherit; }
-  .search-bar input:focus { outline: none; border-color: var(--accent); }
-  .search-count { text-align: center; font-size: .8rem; color: var(--text-dim); margin-top: .4rem; }
-  .search-empty { text-align: center; color: var(--text-dim); padding: 2rem 0; display: none; }
-
-  h2.section-title { font-size: 1.2rem; margin: 2.5rem 0 1rem; border-bottom: 2px solid var(--border); padding-bottom: .5rem; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease; }
-  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .card .thumb { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: var(--bg); display: block; border-bottom: 1px solid var(--border); }
-  .card .thumb-icon { width: 100%; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: var(--accent-dim); border-bottom: 1px solid var(--border); }
-  .card .body { padding: .9rem 1rem 1.1rem; flex: 1; display: flex; flex-direction: column; }
-  .card h3 { font-size: 1rem; margin: 0 0 .35rem; }
-  .card p { font-size: .85rem; color: var(--text-dim); margin: 0 0 .8rem; flex: 1; }
-  .card .card-links { display: flex; gap: .8rem; font-size: .82rem; }
-  .card .card-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  .card .card-links a:hover { text-decoration: underline; }
-  .card .card-links a.source { color: var(--text-dim); font-weight: 400; }
-
-  .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .7rem; }
-  .badge { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .8rem .9rem; }
-  .badge .name { font-weight: 700; font-size: .92rem; margin-bottom: .2rem; }
-  .badge .level { font-size: .78rem; color: var(--accent); font-weight: 600; }
-
-  .skills-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .skill-tag { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: .35rem .9rem; font-size: .82rem; }
-  .skill-tag .lvl { color: var(--accent); font-weight: 600; margin-left: .35rem; }
-
-  footer { margin-top: 3rem; text-align: center; font-size: .8rem; color: var(--text-dim); }
-  footer a { color: var(--text-dim); }
+html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}
+.nav{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0c2a20;background:linear-gradient(90deg,#06301a,#0a4a4c);color:#fff;flex:none}
+.nav button{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;font-weight:700;padding:6px 12px}
+.nav button:hover{background:rgba(255,255,255,.2)}.nav button:disabled{opacity:.35;cursor:default}.nav button:focus-visible{outline-color:#fff}
+.nav .gold{background:#ffd35c;color:#251500;border-color:transparent}.nav .gold:hover{background:#ffe08a}
+.nm{flex:1;text-align:center;line-height:1.25;padding:0 4px}.nm b{display:block;font:800 16.5px/1.25 Sora,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm span{font-size:13.5px;opacity:.9}
+.nav a{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;font-weight:700;text-decoration:none}.nav a[hidden]{display:none}.nav a:hover{background:rgba(255,255,255,.2)}.nav a:focus-visible{outline-color:#fff}
+.nav[data-v=page] :is([data-g=prev],[data-g=next],[data-g=up],[data-g=down]){display:none}
+@media(max-width:640px){.nav{gap:4px;padding:7px}.nav .wide,.nm i{display:none}.nav button{padding:6px 4px;min-width:38px}.nav a:not([hidden]){display:none}.nm b{font-size:14.5px}}
+main{flex:1;position:relative;overflow:hidden}
+.sl{position:absolute;inset:0;transition:transform .32s cubic-bezier(.2,.8,.2,1);background:var(--bg)}.sl iframe{width:100%;height:100%;border:0;display:block}
+.wt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;z-index:-1}
+.page{position:absolute;inset:0;overflow:auto;background:var(--bg);z-index:5}.page[hidden]{display:none}
+.lane{display:grid;gap:10px}.lh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ta{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tl{border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 11%,var(--card));border-radius:24px;padding:0;overflow:hidden;text-align:left;display:grid;align-content:start}
+.tl[hidden],.lane[hidden]{display:none}.tl:hover{border-color:var(--c)}.tl.soon{border-style:dashed}.tl.soon .art{opacity:.72}.tl .art{min-height:0;aspect-ratio:800/250}.tl>div{padding:13px 16px 16px;display:grid;gap:3px}.tl h3{font-size:19px}.tl .pill{justify-self:start;margin-top:7px;white-space:normal}
+.find{display:grid;gap:6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a.pill{text-decoration:none;min-height:40px}
+.dr{display:grid;gap:8px}.dr .it{flex-wrap:wrap}.dr .it>div{flex:1 1 130px}.dr .btn{padding:6px 12px;min-width:44px}.dr select{width:auto;max-width:190px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <h1>👋 Kareem Bullard</h1>
-    <p>A portfolio of small, self-contained apps — personal systems catalogs, calculators, quizzes, and project dashboards. Everything below is live, static, and runs entirely in your browser.</p>
-    <div class="links">
-      <a href="https://github.com/kareembullard" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </header>
-
-  <div class="search-bar">
-    <input type="search" id="app-search" placeholder="Search all 20 apps by name or description…">
-    <div class="search-count" id="search-count"></div>
-  </div>
-
-  <h2 class="section-title">Personal Systems Suite</h2>
-  <div class="grid" id="grid-systems"></div>
-
-  <h2 class="section-title">Quizzes & Utilities</h2>
-  <div class="grid" id="grid-utilities"></div>
-
-  <h2 class="section-title">Project Dashboards</h2>
-  <div class="grid" id="grid-dashboards"></div>
-
-  <h2 class="section-title">Showcase Demos</h2>
-  <div class="grid" id="grid-showcase"></div>
-
-  <div class="search-empty" id="search-empty">No apps match your search.</div>
-
-  <h2 class="section-title">Certifications</h2>
-  <div class="badge-grid" id="badge-grid"></div>
-
-  <h2 class="section-title">Tools & Skills</h2>
-  <div class="skills-wrap" id="skills-wrap"></div>
-
-  <footer>
-    Built with Claude Code. Source for this page: <a href="https://github.com/kareembullard/kareembullard.github.io" target="_blank" rel="noopener">kareembullard.github.io</a>
-  </footer>
-</div>
-
+<header class="nav">
+<button data-g="map" aria-label="Map of all apps">🗺️<span class="wide"> Map</span></button>
+<button data-g="prev" aria-label="Previous app">◀</button>
+<div class="nm" id="nm" aria-live="polite"><b></b><span></span></div>
+<button data-g="next" aria-label="Next app">▶</button>
+<button data-g="up" aria-label="Lane above">▲</button>
+<button data-g="down" aria-label="Lane below">▼</button>
+<a id="out" target="_blank" rel="noopener" hidden aria-label="Open this app in its own tab">↗</a>
+<button data-g="work" class="gold" aria-label="Work with me">🤝<span class="wide"> Work with me</span></button>
+</header>
+<main id="deck">
+<div id="slides"></div>
+<div class="page" id="map"></div>
+<div class="page" id="design" hidden></div>
+<div class="page" id="setup" hidden></div>
+</main>
+<script src="look.js"></script>
+<script src="content.js"></script>
+<script src="kit.js"></script>
 <script>
-const APPS = {
-  systems: [
-    { name: "Systems Catalog Explorer", icon: "🗺️", desc: "Browse my real personal systems catalog — 72 systems, cross-linked to tools, use cases, and data flows.", repo: "systems-catalog-explorer-web" },
-    { name: "Tool Inventory Browser", icon: "🧰", desc: "91 real tools with skill-level badges, filterable by area/function/platform, cross-linked to the systems catalog.", repo: "tool-inventory-browser-web" },
-    { name: "Snippet & Shortcut Launcher", icon: "⌨️", desc: "564 real hotkeys, AI prompts, regex tokens, and Python utilities — searchable, one-keystroke copy.", repo: "snippet-launcher-web" },
-    { name: "Product / Income Calculator", icon: "🧮", desc: "120 real products with income projections, plus a live what-if calculator for pricing scenarios.", repo: "product-income-calculator-web" },
-    { name: "Food Inventory", icon: "🥫", desc: "Stock list with expiry tracking and a shopping-list mode. Data stays in your browser.", repo: "food-inventory-web" },
-    { name: "Quick Capture", icon: "📝", desc: "Zero-friction capture with tags, search, and markdown preview. Data stays in your browser.", repo: "quick-capture-web" },
-    { name: "Journal", icon: "📔", desc: "Daily journal with a habit checklist, mood ratings, and weekly/monthly reviews. Fictional demo data, modeled on a real journaling workflow.", repo: "journal-web" },
-  ],
-  utilities: [
-    { name: "Quiz Arcade", icon: "powerbi-quiz.png", desc: "Two timed quizzes — Power BI certification concepts, and a Systems & Habits quiz on personal productivity frameworks.", repo: "powerbi-quiz" },
-    { name: "AI Studio Renamer", icon: "🎙️", desc: "Pairs a voice memo with the file it triggered in Google Drive and renames it to match. Sign in with your own Google account.", repo: "ai-studio-renamer" },
-  ],
-  dashboards: [
-    { name: "PM Dashboard", icon: "pm-dashboard.png", desc: "Multi-page project management app — dashboard, task manager, and wiki.", repo: "pm-dashboard" },
-    { name: "Agency Dashboard", icon: "📊", desc: "See every client project in one place: progress, budgets, tasks and alerts. All data is made up.", repo: "agency-dashboard" },
-    { name: "Sacrifice Metrics", icon: "sacrifice-metrics.png", desc: "Quantifies the impact of life choices — opportunity cost and trade-off visualization.", repo: "sacrifice-metrics" },
-  ],
-  showcase: [
-    { name: "Asset Management System", icon: "asset-hub-web.jpg", desc: "Track a full asset catalog — projects, integrations, sales, and automation workflows in one dashboard.", repo: "asset-hub-web" },
-    { name: "Agile Sprint Manager", icon: "sprint-planner-web.jpg", desc: "Backlog, sprint board, team capacity, and velocity analytics for running an agile sprint.", repo: "sprint-planner-web" },
-    { name: "Property Risk Manager", icon: "landlord-risk-manager-web.jpg", desc: "Track properties, tenants, payment risk, and get automated alerts on at-risk accounts.", repo: "landlord-risk-manager-web" },
-    { name: "Learning & Media Tracker", icon: "learning-hub-web.jpg", desc: "Organize podcasts, courses, videos, and books into one library with progress tracking.", repo: "learning-hub-web" },
-    { name: "AI Business Framework", icon: "ai-wealth-framework-web.png", desc: "A step-by-step framework for building an AI-driven business, with documents, ROI calculator, and KPIs.", repo: "ai-wealth-framework-web" },
-    { name: "RSS Feed Reader", icon: "rss-feed-reader-web.jpg", desc: "A clean, fast RSS reader with feeds, saved articles, and a distraction-free reading pane.", repo: "rss-feed-reader-web" },
-    { name: "Personal Growth Tracker", icon: "flourishing-life-web.jpg", desc: "A 14-step positive-psychology journey with habit tracking and PERMA scoring.", repo: "flourishing-life-web" },
-    { name: "Phase System Manager", icon: "phase-system-manager-web.jpg", desc: "A 16-phase task and project organization system with quick capture and analytics.", repo: "phase-system-manager-web" },
-  ],
+{
+/* index.html - the main page: lanes top to bottom, apps left to right. Each app is its own page in a frame and also works alone.
+   Made from the App Hub at apps.kareembullard.com. kit.js, kit.css and fonts are copies of the files there. */
+const { $, esc, btn, card } = Kit, art = Look.art, A = id => CONTENT.apps.find(a => a.id === id), col = a => CONTENT.colors[a.color][0];
+const tidy = l => { /* every app sits in one lane or is hidden, whatever an old save says */
+  const seen = new Set(), ok = id => A(id) && !seen.has(id) && seen.add(id);
+  const lanes = (l && Array.isArray(l.lanes) && l.lanes.length ? l.lanes : CONTENT.lanes).map(x => ({ id: String(x.id), name: String(x.name || "Lane"), line: String(x.line || ""), apps: (x.apps || []).filter(ok) }));
+  const hidden = ((l && l.hidden) || []).filter(ok); CONTENT.apps.forEach(a => { if (!seen.has(a.id)) (lanes.find(x => (CONTENT.lanes.find(c => c.id === x.id) || { apps: [] }).apps.includes(a.id)) || lanes[0]).apps.push(a.id); });
+  return { lanes, hidden };
 };
+let L = tidy(Kit.json("layout")), cur = null, view = "map", old = [];
+/* apps marked soon are on the map, but you can't swipe to them */
+const lanes = () => L.lanes.map(l => ({ ...l, apps: l.apps.filter(id => !A(id).soon) })).filter(l => l.apps.length), at = id => { const r = lanes().findIndex(l => l.apps.includes(id)); return r < 0 ? null : { r, n: lanes()[r].apps.indexOf(id) }; }, spot = {}, S = {};
+const saveL = m => { Kit.put("layout", JSON.stringify(L)); if (cur && !at(cur)) cur = null; place(); design(); bar(); if (m) Kit.toast(m); };
+const change = (f, m) => { old.push(JSON.stringify(L)); f(); L = tidy(L); saveL(m); };
 
-const CERTIFICATIONS = [
-  { name: "Microsoft Power BI — PL-300", level: "Certified" },
-  { name: "Azure Administrator Associate — AZ-104", level: "Certified" },
-  { name: "Azure Fundamentals — AZ-900", level: "Certified" },
-  { name: "CompTIA Security+ — SY0-601", level: "Certified" },
-  { name: "CompTIA A+ — 220-1001", level: "Certified" },
-  { name: "CompTIA A+ — 220-1002", level: "Certified" },
-  { name: "CompTIA Project+ — PK0-004", level: "Certified" },
-];
-
-const SKILLS = [
-  { name: "Airtable", level: "Expert" },
-  { name: "Google Keep", level: "Expert" },
-  { name: "Planning", level: "Expert" },
-  { name: "Notion", level: "Advanced" },
-  { name: "TickTick", level: "Advanced" },
-  { name: "Adobe Acrobat", level: "Advanced" },
-  { name: "Milanote", level: "Advanced" },
-  { name: "SlideShare", level: "Advanced" },
-  { name: "Whimsical", level: "Advancing" },
-  { name: "Make.com", level: "Advancing" },
-  { name: "ProxMox", level: "Advancing" },
-  { name: "Claude", level: "Advancing" },
-  { name: "ChatGPT", level: "Advancing" },
-  { name: "Microsoft Excel", level: "Advancing" },
-  { name: "Microsoft Word", level: "Advancing" },
-  { name: "Microsoft Outlook", level: "Advancing" },
-  { name: "Microsoft PowerPoint", level: "Advanced" },
-  { name: "PMP (Agile & Scrum)", level: "Advancing" },
-];
-
-function isImageIcon(icon) { return /\.(png|jpg|jpeg)$/i.test(icon); }
-
-function renderGrid(containerId, apps) {
-  const el = document.getElementById(containerId);
-  apps.forEach(app => {
-    const card = document.createElement("div");
-    card.className = "card";
-    if (isImageIcon(app.icon)) {
-      const img = document.createElement("img");
-      img.className = "thumb";
-      img.src = `assets/screenshots/${app.icon}`;
-      img.alt = app.name;
-      img.loading = "lazy";
-      card.appendChild(img);
-    } else {
-      const iconDiv = document.createElement("div");
-      iconDiv.className = "thumb-icon";
-      iconDiv.textContent = app.icon;
-      card.appendChild(iconDiv);
-    }
-    const body = document.createElement("div");
-    body.className = "body";
-    body.innerHTML = `
-      <h3></h3>
-      <p></p>
-      <div class="card-links">
-        <a class="live" target="_blank" rel="noopener">Open App →</a>
-        <a class="source" target="_blank" rel="noopener">Source</a>
-      </div>
-    `;
-    body.querySelector("h3").textContent = app.name;
-    body.querySelector("p").textContent = app.desc;
-    const liveA = body.querySelector(".live");
-    liveA.href = `https://kareembullard.github.io/${app.repo}/`;
-    const sourceA = body.querySelector(".source");
-    sourceA.href = `https://github.com/kareembullard/${app.repo}`;
-    card.dataset.search = (app.name + " " + app.desc).toLowerCase();
-    card.appendChild(body);
-    el.appendChild(card);
-  });
+function frame(id) {
+  if (S[id]) return S[id]; const el = S[id] = document.createElement("section"), a = A(id); el.className = "sl"; el.setAttribute("aria-label", a.name);
+  el.innerHTML = `<div class="wt"><span class="em">${a.emoji}</span><b>${esc(a.name)}</b></div><iframe title="${esc(a.name)}" src="${esc(a.url || `apps/${id}.html`)}" allow="clipboard-write"></iframe>`; $("#slides").appendChild(el); return el;
 }
-
-renderGrid("grid-systems", APPS.systems);
-renderGrid("grid-utilities", APPS.utilities);
-renderGrid("grid-dashboards", APPS.dashboards);
-renderGrid("grid-showcase", APPS.showcase);
-
-// ---------- Search across all apps ----------
-function applySearch(rawQuery) {
-  const q = rawQuery.trim().toLowerCase();
-  let totalVisible = 0;
-  document.querySelectorAll(".grid").forEach(grid => {
-    let visibleInGrid = 0;
-    grid.querySelectorAll(".card").forEach(card => {
-      const match = !q || card.dataset.search.includes(q);
-      card.style.display = match ? "" : "none";
-      if (match) { visibleInGrid++; totalVisible++; }
-    });
-    const heading = grid.previousElementSibling;
-    const hide = !!q && visibleInGrid === 0;
-    if (heading && heading.classList.contains("section-title")) heading.style.display = hide ? "none" : "";
-    grid.style.display = hide ? "none" : "";
-  });
-  const countEl = document.getElementById("search-count");
-  countEl.textContent = q ? totalVisible + " app" + (totalVisible === 1 ? "" : "s") + " match" : "";
-  document.getElementById("search-empty").style.display = (q && totalVisible === 0) ? "block" : "none";
+function place() {
+  const c = cur && at(cur); Object.keys(S).forEach(id => { const p = at(id), l = p && lanes()[p.r], o = p && (p.r === c?.r ? c.n : Math.max(0, l.apps.indexOf(spot[l.id]))), on = id === cur && view === "app"; S[id].style.transform = p && c ? `translate(${(p.n - o) * 100}%,${(p.r - c.r) * 100}%)` : "translate(0,200%)"; S[id].inert = !on; S[id].style.visibility = p && c ? "" : "hidden"; });
 }
-document.getElementById("app-search").addEventListener("input", e => applySearch(e.target.value));
+const soon = a => Kit.sheet(`<div class="hd"><span class="em" style="--c:${col(a)}">${a.emoji}</span><h2>${esc(a.name)} is on its way</h2><button class="btn bare" data-s="close">Close</button></div><p>The problem it solves: ${esc(a.solves.charAt(0).toLowerCase() + a.solves.slice(1))}.</p><p>If that sounds like your week, tell me about it. It helps me build the right thing.</p><div class="row"><button class="btn main" data-s="w">🤝 Work with me</button></div>`, { w: () => Kit.work(a.id) });
+function open(id) { if (A(id).soon) { if (view === "app" || location.hash.slice(1) === id) show("map"); return soon(A(id)); } if (!at(id)) return show("map"); cur = id; spot[lanes()[at(id).r].id] = id; frame(id); show("app"); setTimeout(() => { const p = at(cur), l = p && lanes()[p.r].apps; if (l) [l[p.n + 1], l[p.n - 1]].filter(Boolean).forEach(frame); place(); }, 500); }
+function show(v) { view = v; ["map", "design", "setup"].forEach(p => { $("#" + p).hidden = p !== v; }); if (v === "map") map(); if (v === "design") design(); if (v === "setup") setup(); place(); bar(); const h = "#" + (v === "app" ? cur : v); if (location.hash !== h) location.hash = h; }
+function bar() {
+  const c = view === "app" && cur && at(cur), l = c && lanes()[c.r]; $("#nm b").textContent = c ? A(cur).name : Kit.hubName(); $("#nm span").innerHTML = c ? `<i style="font-style:normal">${esc(l.name)}, </i>${c.n + 1} of ${l.apps.length}` : { map: "All apps", design: "Design Center", setup: "Set up" }[view] || ""; $(".nav").dataset.v = c ? "app" : "page"; $("#out").hidden = !(c && A(cur).url); if (c && A(cur).url) $("#out").href = A(cur).url;
+  const d = { prev: !c || !c.n, next: !c || c.n > l?.apps.length - 2, up: !c || !c.r, down: !c || c.r > lanes().length - 2 }; Object.keys(d).forEach(k => { document.querySelector(`[data-g=${k}]`).disabled = d[k]; });
+}
+function move(d) {
+  if (d === "map") return show("map"); if (d === "work") return Kit.work(view === "app" ? cur : ""); if (view !== "app") return; const c = at(cur), l = lanes();
+  if (d === "next" || d === "prev") { const t = l[c.r].apps[c.n + (d === "next" ? 1 : -1)]; return t ? open(t) : Kit.toast(`That's the ${d === "next" ? "last" : "first"} app in ${l[c.r].name}.`); }
+  const t = l[c.r + (d === "down" ? 1 : -1)]; t ? open(t.apps.includes(spot[t.id]) ? spot[t.id] : t.apps[0]) : Kit.toast(`${l[c.r].name} is the ${d === "down" ? "last" : "first"} lane.`);
+}
+const sum = id => { const s = Kit.json(Kit.space() + ":" + id + ":sum"); return typeof s === "string" ? s : ""; };
+function map() {
+  $("#map").innerHTML = `<div class="wrap"><section class="night hero">${art("hub")}<div class="say"><h1>${esc(Kit.hubName())}</h1><p>${esc(CONTENT.hub.line)}</p><div class="row" style="margin-top:8px"><button class="btn gold" data-h="${lanes()[0]?.apps[0] || "design"}">Open the first app</button><button class="btn" data-h="design">🎨 Design Center</button><button class="btn" data-h="setup">⚙️ Set up</button></div></div></section>` +
+    `<label class="find">Find an app<input id="q" type="search" placeholder="Search all ${CONTENT.apps.length} apps" autocomplete="off"></label><p class="mute" id="none" hidden>No app matches that. Try a shorter word.</p>` +
+    L.lanes.filter(l => l.apps.length).map(l => `<section class="lane"><div class="lh"><h2>${esc(l.name)}</h2><span class="mute">${esc(l.line)}</span></div><div class="ta">${l.apps.map(id => { const a = A(id), s = sum(id); return `<button class="tl${a.soon ? " soon" : ""}" data-h="${id}" data-find="${esc((a.name + " " + a.tag + " " + a.solves).toLowerCase())}" style="--c:${col(a)}">${art(id)}<div><h3>${a.emoji} ${esc(a.name)}</h3><span>${esc(a.tag)}</span>${a.soon ? '<span class="pill">🌱 On its way</span>' : s ? `<span class="pill">${esc(s)}</span>` : ""}</div></button>`; }).join("")}</div></section>`).join("") +
+    card("⛵", "New: the App Hub", `<p>Six newer apps that share one look, with a made-up set and an empty one for yourself.</p><div class="row"><a class="btn main" href="https://apps.kareembullard.com/">Open the App Hub</a></div>`) +
+    `<div class="two">${card("🎓", "Certifications", `<div class="chips">${CONTENT.certifications.map(c => `<span class="pill">${esc(c[0])}</span>`).join("")}</div>`)}${card("🛠️", "Tools and skills", `<div class="chips">${CONTENT.skills.map(c => `<span class="pill">${esc(c[0])}: ${esc(c[1])}</span>`).join("")}</div>`)}</div>` +
+    card("🧩", "See the code", `<div class="chips">${CONTENT.apps.map(a => `<a class="pill" style="--c:${col(a)}" href="https://github.com/kareembullard/${a.id}" target="_blank" rel="noopener">${a.emoji} ${esc(a.name)}</a>`).join("")}</div>`) +
+    `<section class="night foot"><div><h2>Want one that fits your work?</h2><p>${esc(CONTENT.owner.line)}</p></div><button class="btn gold" data-h="work">🤝 Work with me</button></section></div>`;
+}
+function design() {
+  $("#design").innerHTML = `<div class="wrap"><div class="top"><b>🎨 Design Center</b><button class="btn" data-d="undo"${old.length ? "" : " disabled"}>Undo</button><button class="btn" data-d="reset">Back to the start</button><button class="btn main" data-h="map">Done</button></div><p>Put the apps where they make sense to you. What you change stays in this browser.</p>` +
+    L.lanes.map((l, r) => card("🏊", l.name, `<p class="mute">${esc(l.line)}</p><div class="dr">${l.apps.map((id, n) => { const a = A(id); return `<div class="it" style="--c:${col(a)}"><span class="em s">${a.emoji}</span><div><b>${esc(a.name)}</b></div><button class="btn" data-d="back" data-id="${id}" aria-label="Move ${esc(a.name)} earlier"${n ? "" : " disabled"}>◀</button><button class="btn" data-d="fwd" data-id="${id}" aria-label="Move ${esc(a.name)} later"${n < l.apps.length - 1 ? "" : " disabled"}>▶</button><select data-lane="${id}" aria-label="Lane for ${esc(a.name)}">${L.lanes.map((x, i) => `<option value="${i}"${i === r ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select><button class="btn" data-d="hide" data-id="${id}">Hide</button></div>`; }).join("") || '<p class="mute">Empty. Move an app here and the lane shows up on the map.</p>'}</div>`, `<button class="btn" data-d="lup" data-id="${r}" aria-label="Move this lane up"${r ? "" : " disabled"}>▲</button><button class="btn" data-d="ldown" data-id="${r}" aria-label="Move this lane down"${r < L.lanes.length - 1 ? "" : " disabled"}>▼</button><button class="btn" data-d="name" data-id="${r}">Rename</button>${l.apps.length || L.lanes.length < 2 ? "" : `<button class="btn bad" data-d="ldel" data-id="${r}">Remove</button>`}`)).join("") +
+    `<div class="row"><button class="btn main" data-d="add">Add a lane</button></div>` + (L.hidden.length ? card("🫥", "Hidden", `<div class="dr">${L.hidden.map(id => `<div class="it" style="--c:${col(A(id))}"><span class="em s">${A(id).emoji}</span><div><b>${esc(A(id).name)}</b></div><button class="btn" data-d="unhide" data-id="${id}">Bring back</button></div>`).join("")}</div>`) : "") + "</div>";
+}
+const D = {
+  undo() { const o = old.pop(); if (o) { L = tidy(JSON.parse(o)); saveL("Undone."); } }, reset: () => change(() => { L = tidy(null); }, "Back to the start."),
+  back: id => change(() => { const l = L.lanes.find(x => x.apps.includes(id)).apps, i = l.indexOf(id); l.splice(i - 1, 0, l.splice(i, 1)[0]); }), fwd: id => change(() => { const l = L.lanes.find(x => x.apps.includes(id)).apps, i = l.indexOf(id); l.splice(i + 1, 0, l.splice(i, 1)[0]); }),
+  hide(id) { if (L.lanes.reduce((t, l) => t + l.apps.length, 0) < 2) return Kit.toast("Keep at least one app."); change(() => { L.lanes.forEach(l => { l.apps = l.apps.filter(x => x !== id); }); L.hidden.push(id); }, "Hidden. Its data is still there."); }, unhide: id => change(() => { L.hidden = L.hidden.filter(x => x !== id); L.lanes[0].apps.push(id); }, "It's back in the first lane."),
+  lup: r => change(() => { L.lanes.splice(r - 1, 0, L.lanes.splice(r, 1)[0]); }), ldown: r => change(() => { L.lanes.splice(+r + 1, 0, L.lanes.splice(r, 1)[0]); }), ldel: r => change(() => { L.lanes.splice(r, 1); }, "Lane removed."),
+  name: r => Kit.form("Name this lane", [["name", "Name", "text", "Run the business", 1], ["line", "One line below it", "text", "Things and places"]], L.lanes[r], v => change(() => Object.assign(L.lanes[r], v))), add: () => Kit.form("Add a lane", [["name", "Name", "text", "Side projects", 1], ["line", "One line below it", "text", "For quiet Sundays"]], {}, v => change(() => { L.lanes.push({ id: Kit.uid(), ...v, apps: [] }); }))
+};
+function setup() {
+  const c = Kit.cfg();
+  $("#setup").innerHTML = `<div class="wrap" style="max-width:820px"><div class="top"><b>⚙️ Set up</b><button class="btn main" data-h="map">Done</button></div>${card("🏷️", "Make it yours", `<form id="cf" class="list"><label>Name of this hub<input id="cn" maxlength="40" placeholder="${esc(CONTENT.hub.name)}" value="${esc(c.name)}"></label><label>Light or dark<select id="ct">${[["", "Follow my device"], ["light", "Light"], ["dark", "Dark"]].map(x => `<option value="${x[0]}"${x[0] === c.theme ? " selected" : ""}>${x[1]}</option>`).join("")}</select></label><div class="row"><button class="btn main">Save</button><button type="button" class="btn" data-h="design">🎨 Move the apps around</button></div></form>`)}${card("🔒", "Your data", `<p>Every app keeps what you type in this browser, on this device. Nothing is sent to me. Clearing the browser clears it too.</p><p>AI Studio Renamer is the one exception: it talks to your own Google account, after you sign in there.</p>`)}</div>`;
+  $("#cf").onsubmit = e => { e.preventDefault(); const v = { name: $("#cn").value.trim(), theme: $("#ct").value }; Kit.put("cfg", JSON.stringify(v)); Kit.theme(v.theme); tint(); bar(); Kit.toast("Saved."); };
+}
+const tint = () => Object.values(S).forEach(el => { try { el.querySelector("iframe").contentWindow.postMessage({ tpl: 1, type: "theme", theme: document.documentElement.getAttribute("data-theme") || "" }, location.origin); } catch (e) {} });
+new MutationObserver(tint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-const badgeGrid = document.getElementById("badge-grid");
-CERTIFICATIONS.forEach(c => {
-  const div = document.createElement("div");
-  div.className = "badge";
-  div.innerHTML = `<div class="name"></div><div class="level"></div>`;
-  div.querySelector(".name").textContent = c.name;
-  div.querySelector(".level").textContent = c.level;
-  badgeGrid.appendChild(div);
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-g]"), h = e.target.closest("[data-h]"), d = e.target.closest("[data-d]");
+  if (g) move(g.dataset.g); else if (h) { const v = h.dataset.h; v === "work" ? Kit.work("") : A(v) ? open(v) : show(v); } else if (d && D[d.dataset.d]) D[d.dataset.d](d.dataset.id);
 });
-
-const skillsWrap = document.getElementById("skills-wrap");
-SKILLS.forEach(s => {
-  const span = document.createElement("span");
-  span.className = "skill-tag";
-  span.innerHTML = `${s.name}<span class="lvl"></span>`;
-  span.querySelector(".lvl").textContent = s.level;
-  skillsWrap.appendChild(span);
+document.addEventListener("change", e => { const id = e.target.dataset && e.target.dataset.lane; if (id) change(() => { L.lanes.forEach(l => { l.apps = l.apps.filter(x => x !== id); }); L.lanes[+e.target.value].apps.push(id); }, "Moved."); });
+document.addEventListener("input", e => { if (e.target.id !== "q") return; const q = e.target.value.trim().toLowerCase(); let n = 0; document.querySelectorAll("#map .lane").forEach(l => { let m = 0; l.querySelectorAll(".tl").forEach(t => { const y = !q || t.dataset.find.includes(q); t.hidden = !y; m += y; }); l.hidden = !m; n += m; }); $("#none").hidden = !!n; });
+addEventListener("keydown", e => { if (view !== "app" || document.querySelector("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const d = { ArrowRight: "next", ArrowLeft: "prev", ArrowUp: "up", ArrowDown: "down", Escape: "map" }[e.key]; if (d) { e.preventDefault(); move(d); } });
+addEventListener("message", e => {
+  const d = e.data; if (!d || d.tpl !== 1) return; const id = Object.keys(S).find(k => S[k].querySelector("iframe").contentWindow === e.source); if (!id) return;
+  if (d.type === "hello") tint(); else if (d.type === "sum") { if (view === "map") map(); } else if (id !== cur || view !== "app") return; else if (d.type === "nav") move(d.dir); else if (d.type === "work") Kit.work(id); 
 });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (A(h)) { if (h !== cur || view !== "app") open(h); } else if (["map", "design", "setup"].includes(h) && h !== view) show(h); });
+const h0 = location.hash.slice(1); show(["design", "setup"].includes(h0) ? h0 : "map"); if (A(h0)) open(h0);
+}
 </script>
 </body>
 </html>
