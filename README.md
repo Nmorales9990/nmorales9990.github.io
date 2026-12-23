@@ -10,7 +10,7 @@ A single static `index.html`, no build step, no framework. Because this repo is 
 
 - **Personal Systems Suite** — systems-catalog-explorer-web, tool-inventory-browser-web, snippet-launcher-web, product-income-calculator-web, food-inventory-web, quick-capture-web
 - **Quizzes & Utilities** — powerbi-quiz (Quiz Arcade), ai-studio-renamer
-- **Project Dashboards** — pm-dashboard, sacrifice-metrics
+- **Project Dashboards** — pm-dashboard, agency-dashboard, sacrifice-metrics
 - **Certifications** — Power BI PL-300, Azure AZ-104/AZ-900, CompTIA Security+/A+/Project+
 - **Tools & Skills** — pulled from my Business Skills profile note
 
