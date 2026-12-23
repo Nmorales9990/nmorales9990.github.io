@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kareem Bullard — App Portfolio</title>
+<meta name="description" content="A portfolio of small, self-contained apps — systems catalogs, calculators, quizzes, and dashboards — all live on GitHub Pages.">
+<style>
+  :root {
+    --bg: #f7f8fa; --surface: #ffffff; --border: #e2e5ea; --text: #1a1d23; --text-dim: #6b7280;
+    --accent: #2563eb; --accent-dim: #dbeafe; --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --surface: #181b21; --border: #2a2e37; --text: #e5e7eb; --text-dim: #9aa1ad; --accent: #60a5fa; --accent-dim: #1e3a5f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  header.hero { text-align: center; margin-bottom: 2.5rem; }
+  header.hero h1 { font-size: 2rem; margin: 0 0 .4rem; }
+  header.hero p { color: var(--text-dim); font-size: 1.02rem; max-width: 620px; margin: 0 auto; }
+  header.hero .links { margin-top: 1rem; display: flex; gap: 1rem; justify-content: center; font-size: .9rem; }
+  header.hero .links a { color: var(--accent); text-decoration: none; }
+  header.hero .links a:hover { text-decoration: underline; }
+
+  .search-bar { max-width: 480px; margin: 0 auto 1rem; position: relative; }
+  .search-bar input { width: 100%; padding: .65rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: .92rem; font-family: inherit; }
+  .search-bar input:focus { outline: none; border-color: var(--accent); }
+  .search-count { text-align: center; font-size: .8rem; color: var(--text-dim); margin-top: .4rem; }
+  .search-empty { text-align: center; color: var(--text-dim); padding: 2rem 0; display: none; }
+
+  h2.section-title { font-size: 1.2rem; margin: 2.5rem 0 1rem; border-bottom: 2px solid var(--border); padding-bottom: .5rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .thumb { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: var(--bg); display: block; border-bottom: 1px solid var(--border); }
+  .card .thumb-icon { width: 100%; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: var(--accent-dim); border-bottom: 1px solid var(--border); }
+  .card .body { padding: .9rem 1rem 1.1rem; flex: 1; display: flex; flex-direction: column; }
+  .card h3 { font-size: 1rem; margin: 0 0 .35rem; }
+  .card p { font-size: .85rem; color: var(--text-dim); margin: 0 0 .8rem; flex: 1; }
+  .card .card-links { display: flex; gap: .8rem; font-size: .82rem; }
+  .card .card-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .card .card-links a:hover { text-decoration: underline; }
+  .card .card-links a.source { color: var(--text-dim); font-weight: 400; }
+
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .7rem; }
+  .badge { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .8rem .9rem; }
+  .badge .name { font-weight: 700; font-size: .92rem; margin-bottom: .2rem; }
+  .badge .level { font-size: .78rem; color: var(--accent); font-weight: 600; }
+
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .skill-tag { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: .35rem .9rem; font-size: .82rem; }
+  .skill-tag .lvl { color: var(--accent); font-weight: 600; margin-left: .35rem; }
+
+  footer { margin-top: 3rem; text-align: center; font-size: .8rem; color: var(--text-dim); }
+  footer a { color: var(--text-dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>👋 Kareem Bullard</h1>
+    <p>A portfolio of small, self-contained apps — personal systems catalogs, calculators, quizzes, and project dashboards. Everything below is live, static, and runs entirely in your browser.</p>
+    <div class="links">
+      <a href="https://github.com/kareembullard" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <div class="search-bar">
+    <input type="search" id="app-search" placeholder="Search all 19 apps by name or description…">
+    <div class="search-count" id="search-count"></div>
+  </div>
+
+  <h2 class="section-title">Personal Systems Suite</h2>
+  <div class="grid" id="grid-systems"></div>
+
+  <h2 class="section-title">Quizzes & Utilities</h2>
+  <div class="grid" id="grid-utilities"></div>
+
+  <h2 class="section-title">Project Dashboards</h2>
+  <div class="grid" id="grid-dashboards"></div>
+
+  <h2 class="section-title">Showcase Demos</h2>
+  <div class="grid" id="grid-showcase"></div>
+
+  <div class="search-empty" id="search-empty">No apps match your search.</div>
+
+  <h2 class="section-title">Certifications</h2>
+  <div class="badge-grid" id="badge-grid"></div>
+
+  <h2 class="section-title">Tools & Skills</h2>
+  <div class="skills-wrap" id="skills-wrap"></div>
+
+  <footer>
+    Built with Claude Code. Source for this page: <a href="https://github.com/kareembullard/kareembullard.github.io" target="_blank" rel="noopener">kareembullard.github.io</a>
+  </footer>
+</div>
+
+<script>
+const APPS = {
+  systems: [
+    { name: "Systems Catalog Explorer", icon: "🗺️", desc: "Browse my real personal systems catalog — 72 systems, cross-linked to tools, use cases, and data flows.", repo: "systems-catalog-explorer-web" },
+    { name: "Tool Inventory Browser", icon: "🧰", desc: "91 real tools with skill-level badges, filterable by area/function/platform, cross-linked to the systems catalog.", repo: "tool-inventory-browser-web" },
+    { name: "Snippet & Shortcut Launcher", icon: "⌨️", desc: "564 real hotkeys, AI prompts, regex tokens, and Python utilities — searchable, one-keystroke copy.", repo: "snippet-launcher-web" },
+    { name: "Product / Income Calculator", icon: "🧮", desc: "120 real products with income projections, plus a live what-if calculator for pricing scenarios.", repo: "product-income-calculator-web" },
+    { name: "Food Inventory", icon: "🥫", desc: "Stock list with expiry tracking and a shopping-list mode. Data stays in your browser.", repo: "food-inventory-web" },
+    { name: "Quick Capture", icon: "📝", desc: "Zero-friction capture with tags, search, and markdown preview. Data stays in your browser.", repo: "quick-capture-web" },
+    { name: "Journal", icon: "📔", desc: "Daily journal with a habit checklist, mood ratings, and weekly/monthly reviews. Fictional demo data, modeled on a real journaling workflow.", repo: "journal-web" },
+  ],
+  utilities: [
+    { name: "Quiz Arcade", icon: "powerbi-quiz.png", desc: "Two timed quizzes — Power BI certification concepts, and a Systems & Habits quiz on personal productivity frameworks.", repo: "powerbi-quiz" },
+    { name: "AI Studio Renamer", icon: "🎙️", desc: "Pairs a voice memo with the file it triggered in Google Drive and renames it to match. Sign in with your own Google account.", repo: "ai-studio-renamer" },
+  ],
+  dashboards: [
+    { name: "PM Dashboard", icon: "pm-dashboard.png", desc: "Multi-page project management app — dashboard, task manager, and wiki.", repo: "pm-dashboard" },
+    { name: "Sacrifice Metrics", icon: "sacrifice-metrics.png", desc: "Quantifies the impact of life choices — opportunity cost and trade-off visualization.", repo: "sacrifice-metrics" },
+  ],
+  showcase: [
+    { name: "Asset Management System", icon: "asset-hub-web.jpg", desc: "Track a full asset catalog — projects, integrations, sales, and automation workflows in one dashboard.", repo: "asset-hub-web" },
+    { name: "Agile Sprint Manager", icon: "sprint-planner-web.jpg", desc: "Backlog, sprint board, team capacity, and velocity analytics for running an agile sprint.", repo: "sprint-planner-web" },
+    { name: "Property Risk Manager", icon: "landlord-risk-manager-web.jpg", desc: "Track properties, tenants, payment risk, and get automated alerts on at-risk accounts.", repo: "landlord-risk-manager-web" },
+    { name: "Learning & Media Tracker", icon: "learning-hub-web.jpg", desc: "Organize podcasts, courses, videos, and books into one library with progress tracking.", repo: "learning-hub-web" },
+    { name: "AI Business Framework", icon: "ai-wealth-framework-web.png", desc: "A step-by-step framework for building an AI-driven business, with documents, ROI calculator, and KPIs.", repo: "ai-wealth-framework-web" },
+    { name: "RSS Feed Reader", icon: "rss-feed-reader-web.jpg", desc: "A clean, fast RSS reader with feeds, saved articles, and a distraction-free reading pane.", repo: "rss-feed-reader-web" },
+    { name: "Personal Growth Tracker", icon: "flourishing-life-web.jpg", desc: "A 14-step positive-psychology journey with habit tracking and PERMA scoring.", repo: "flourishing-life-web" },
+    { name: "Phase System Manager", icon: "phase-system-manager-web.jpg", desc: "A 16-phase task and project organization system with quick capture and analytics.", repo: "phase-system-manager-web" },
+  ],
+};
+
+const CERTIFICATIONS = [
+  { name: "Microsoft Power BI — PL-300", level: "Certified" },
+  { name: "Azure Administrator Associate — AZ-104", level: "Certified" },
+  { name: "Azure Fundamentals — AZ-900", level: "Certified" },
+  { name: "CompTIA Security+ — SY0-601", level: "Certified" },
+  { name: "CompTIA A+ — 220-1001", level: "Certified" },
+  { name: "CompTIA A+ — 220-1002", level: "Certified" },
+  { name: "CompTIA Project+ — PK0-004", level: "Certified" },
+];
+
+const SKILLS = [
+  { name: "Airtable", level: "Expert" },
+  { name: "Google Keep", level: "Expert" },
+  { name: "Planning", level: "Expert" },
+  { name: "Notion", level: "Advanced" },
+  { name: "TickTick", level: "Advanced" },
+  { name: "Adobe Acrobat", level: "Advanced" },
+  { name: "Milanote", level: "Advanced" },
+  { name: "SlideShare", level: "Advanced" },
+  { name: "Whimsical", level: "Advancing" },
+  { name: "Make.com", level: "Advancing" },
+  { name: "ProxMox", level: "Advancing" },
+  { name: "Claude", level: "Advancing" },
+  { name: "ChatGPT", level: "Advancing" },
+  { name: "Microsoft Excel", level: "Advancing" },
+  { name: "Microsoft Word", level: "Advancing" },
+  { name: "Microsoft Outlook", level: "Advancing" },
+  { name: "Microsoft PowerPoint", level: "Advanced" },
+  { name: "PMP (Agile & Scrum)", level: "Advancing" },
+];
+
+function isImageIcon(icon) { return /\.(png|jpg|jpeg)$/i.test(icon); }
+
+function renderGrid(containerId, apps) {
+  const el = document.getElementById(containerId);
+  apps.forEach(app => {
+    const card = document.createElement("div");
+    card.className = "card";
+    if (isImageIcon(app.icon)) {
+      const img = document.createElement("img");
+      img.className = "thumb";
+      img.src = `assets/screenshots/${app.icon}`;
+      img.alt = app.name;
+      img.loading = "lazy";
+      card.appendChild(img);
+    } else {
+      const iconDiv = document.createElement("div");
+      iconDiv.className = "thumb-icon";
+      iconDiv.textContent = app.icon;
+      card.appendChild(iconDiv);
+    }
+    const body = document.createElement("div");
+    body.className = "body";
+    body.innerHTML = `
+      <h3></h3>
+      <p></p>
+      <div class="card-links">
+        <a class="live" target="_blank" rel="noopener">Open App →</a>
+        <a class="source" target="_blank" rel="noopener">Source</a>
+      </div>
+    `;
+    body.querySelector("h3").textContent = app.name;
+    body.querySelector("p").textContent = app.desc;
+    const liveA = body.querySelector(".live");
+    liveA.href = `https://kareembullard.github.io/${app.repo}/`;
+    const sourceA = body.querySelector(".source");
+    sourceA.href = `https://github.com/kareembullard/${app.repo}`;
+    card.dataset.search = (app.name + " " + app.desc).toLowerCase();
+    card.appendChild(body);
+    el.appendChild(card);
+  });
+}
+
+renderGrid("grid-systems", APPS.systems);
+renderGrid("grid-utilities", APPS.utilities);
+renderGrid("grid-dashboards", APPS.dashboards);
+renderGrid("grid-showcase", APPS.showcase);
+
+// ---------- Search across all apps ----------
+function applySearch(rawQuery) {
+  const q = rawQuery.trim().toLowerCase();
+  let totalVisible = 0;
+  document.querySelectorAll(".grid").forEach(grid => {
+    let visibleInGrid = 0;
+    grid.querySelectorAll(".card").forEach(card => {
+      const match = !q || card.dataset.search.includes(q);
+      card.style.display = match ? "" : "none";
+      if (match) { visibleInGrid++; totalVisible++; }
+    });
+    const heading = grid.previousElementSibling;
+    const hide = !!q && visibleInGrid === 0;
+    if (heading && heading.classList.contains("section-title")) heading.style.display = hide ? "none" : "";
+    grid.style.display = hide ? "none" : "";
+  });
+  const countEl = document.getElementById("search-count");
+  countEl.textContent = q ? totalVisible + " app" + (totalVisible === 1 ? "" : "s") + " match" : "";
+  document.getElementById("search-empty").style.display = (q && totalVisible === 0) ? "block" : "none";
+}
+document.getElementById("app-search").addEventListener("input", e => applySearch(e.target.value));
+
+const badgeGrid = document.getElementById("badge-grid");
+CERTIFICATIONS.forEach(c => {
+  const div = document.createElement("div");
+  div.className = "badge";
+  div.innerHTML = `<div class="name"></div><div class="level"></div>`;
+  div.querySelector(".name").textContent = c.name;
+  div.querySelector(".level").textContent = c.level;
+  badgeGrid.appendChild(div);
+});
+
+const skillsWrap = document.getElementById("skills-wrap");
+SKILLS.forEach(s => {
+  const span = document.createElement("span");
+  span.className = "skill-tag";
+  span.innerHTML = `${s.name}<span class="lvl"></span>`;
+  span.querySelector(".lvl").textContent = s.level;
+  skillsWrap.appendChild(span);
+});
+</script>
+</body>
+</html>
