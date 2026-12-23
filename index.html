@@ -1,138 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kareem Bullard, 20 small apps</title>
-<meta name="description" content="20 small apps by Kareem Bullard: dashboards, planners, quizzes and calculators. They all run in your browser. Swipe through them.">
-<meta property="og:title" content="Kareem Bullard, 20 small apps">
-<meta property="og:description" content="Dashboards, planners, quizzes and calculators that run right in your browser. Swipe through them.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haustus - Terminal Media Downloader &amp; Audio Mastering Workstation for Windows</title>
+<meta name="description" content="Haustus is a terminal media downloader, audio mastering and transcoding workstation. Download videos from YouTube, Instagram and TikTok, then master and convert your audio with a simple, friendly Windows app.">
+<meta name="keywords" content="audio-downloader, cli, ffmpeg, instagram, media-downloader, python, rich, terminal, tiktok, transcoding, tui, video-downloader, youtube, yt-dlp, Haustus, audio mastering, Windows downloader">
+<meta name="author" content="Haustus">
+<meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kareembullard.github.io/">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="kit.css">
-<style>
-html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}
-.nav{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0c2a20;background:linear-gradient(90deg,#06301a,#0a4a4c);color:#fff;flex:none}
-.nav button{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;font-weight:700;padding:6px 12px}
-.nav button:hover{background:rgba(255,255,255,.2)}.nav button:disabled{opacity:.35;cursor:default}.nav button:focus-visible{outline-color:#fff}
-.nav .gold{background:#ffd35c;color:#251500;border-color:transparent}.nav .gold:hover{background:#ffe08a}
-.nm{flex:1;text-align:center;line-height:1.25;padding:0 4px}.nm b{display:block;font:800 16.5px/1.25 Sora,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm span{font-size:13.5px;opacity:.9}
-.nav a{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;font-weight:700;text-decoration:none}.nav a[hidden]{display:none}.nav a:hover{background:rgba(255,255,255,.2)}.nav a:focus-visible{outline-color:#fff}
-.nav[data-v=page] :is([data-g=prev],[data-g=next],[data-g=up],[data-g=down]){display:none}
-@media(max-width:640px){.nav{gap:4px;padding:7px}.nav .wide,.nm i{display:none}.nav button{padding:6px 4px;min-width:38px}.nav a:not([hidden]){display:none}.nm b{font-size:14.5px}}
-main{flex:1;position:relative;overflow:hidden}
-.sl{position:absolute;inset:0;transition:transform .32s cubic-bezier(.2,.8,.2,1);background:var(--bg)}.sl iframe{width:100%;height:100%;border:0;display:block}
-.wt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;z-index:-1}
-.page{position:absolute;inset:0;overflow:auto;background:var(--bg);z-index:5}.page[hidden]{display:none}
-.lane{display:grid;gap:10px}.lh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.ta{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.tl{border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 11%,var(--card));border-radius:24px;padding:0;overflow:hidden;text-align:left;display:grid;align-content:start}
-.tl[hidden],.lane[hidden]{display:none}.tl:hover{border-color:var(--c)}.tl.soon{border-style:dashed}.tl.soon .art{opacity:.72}.tl .art{min-height:0;aspect-ratio:800/250}.tl>div{padding:13px 16px 16px;display:grid;gap:3px}.tl h3{font-size:19px}.tl .pill{justify-self:start;margin-top:7px;white-space:normal}
-.find{display:grid;gap:6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a.pill{text-decoration:none;min-height:40px}
-.dr{display:grid;gap:8px}.dr .it{flex-wrap:wrap}.dr .it>div{flex:1 1 130px}.dr .btn{padding:6px 12px;min-width:44px}.dr select{width:auto;max-width:190px}
-</style>
+<meta property="og:title" content="Haustus - Terminal Media Downloader &amp; Audio Mastering Workstation">
+<meta property="og:description" content="Download media from YouTube, Instagram and TikTok, then master and transcode your audio in one simple Windows application.">
+<meta property="og:url" content="https://github.com/Nmorales9990/Haustus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Haustus - Terminal Media Downloader &amp; Audio Mastering Workstation">
+<meta name="twitter:description" content="Download media from YouTube, Instagram and TikTok, then master and transcode your audio in one simple Windows application.">
 </head>
-<body>
-<header class="nav">
-<button data-g="map" aria-label="Map of all apps">🗺️<span class="wide"> Map</span></button>
-<button data-g="prev" aria-label="Previous app">◀</button>
-<div class="nm" id="nm" aria-live="polite"><b></b><span></span></div>
-<button data-g="next" aria-label="Next app">▶</button>
-<button data-g="up" aria-label="Lane above">▲</button>
-<button data-g="down" aria-label="Lane below">▼</button>
-<a id="out" target="_blank" rel="noopener" hidden aria-label="Open this app in its own tab">↗</a>
-<button data-g="work" class="gold" aria-label="Work with me">🤝<span class="wide"> Work with me</span></button>
-</header>
-<main id="deck">
-<div id="slides"></div>
-<div class="page" id="map"></div>
-<div class="page" id="design" hidden></div>
-<div class="page" id="setup" hidden></div>
-</main>
-<script src="look.js"></script>
-<script src="content.js"></script>
-<script src="kit.js"></script>
-<script>
-{
-/* index.html - the main page: lanes top to bottom, apps left to right. Each app is its own page in a frame and also works alone.
-   Made from the App Hub at apps.kareembullard.com. kit.js, kit.css and fonts are copies of the files there. */
-const { $, esc, btn, card } = Kit, art = Look.art, A = id => CONTENT.apps.find(a => a.id === id), col = a => CONTENT.colors[a.color][0];
-const tidy = l => { /* every app sits in one lane or is hidden, whatever an old save says */
-  const seen = new Set(), ok = id => A(id) && !seen.has(id) && seen.add(id);
-  const lanes = (l && Array.isArray(l.lanes) && l.lanes.length ? l.lanes : CONTENT.lanes).map(x => ({ id: String(x.id), name: String(x.name || "Lane"), line: String(x.line || ""), apps: (x.apps || []).filter(ok) }));
-  const hidden = ((l && l.hidden) || []).filter(ok); CONTENT.apps.forEach(a => { if (!seen.has(a.id)) (lanes.find(x => (CONTENT.lanes.find(c => c.id === x.id) || { apps: [] }).apps.includes(a.id)) || lanes[0]).apps.push(a.id); });
-  return { lanes, hidden };
-};
-let L = tidy(Kit.json("layout")), cur = null, view = "map", old = [];
-/* apps marked soon are on the map, but you can't swipe to them */
-const lanes = () => L.lanes.map(l => ({ ...l, apps: l.apps.filter(id => !A(id).soon) })).filter(l => l.apps.length), at = id => { const r = lanes().findIndex(l => l.apps.includes(id)); return r < 0 ? null : { r, n: lanes()[r].apps.indexOf(id) }; }, spot = {}, S = {};
-const saveL = m => { Kit.put("layout", JSON.stringify(L)); if (cur && !at(cur)) cur = null; place(); design(); bar(); if (m) Kit.toast(m); };
-const change = (f, m) => { old.push(JSON.stringify(L)); f(); L = tidy(L); saveL(m); };
+<body style="margin:0; padding:0; background-color:#f2f5f9; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1f2937; line-height:1.7; -webkit-font-smoothing:antialiased;">
 
-function frame(id) {
-  if (S[id]) return S[id]; const el = S[id] = document.createElement("section"), a = A(id); el.className = "sl"; el.setAttribute("aria-label", a.name);
-  el.innerHTML = `<div class="wt"><span class="em">${a.emoji}</span><b>${esc(a.name)}</b></div><iframe title="${esc(a.name)}" src="${esc(a.url || `apps/${id}.html`)}" allow="clipboard-write"></iframe>`; $("#slides").appendChild(el); return el;
-}
-function place() {
-  const c = cur && at(cur); Object.keys(S).forEach(id => { const p = at(id), l = p && lanes()[p.r], o = p && (p.r === c?.r ? c.n : Math.max(0, l.apps.indexOf(spot[l.id]))), on = id === cur && view === "app"; S[id].style.transform = p && c ? `translate(${(p.n - o) * 100}%,${(p.r - c.r) * 100}%)` : "translate(0,200%)"; S[id].inert = !on; S[id].style.visibility = p && c ? "" : "hidden"; });
-}
-const soon = a => Kit.sheet(`<div class="hd"><span class="em" style="--c:${col(a)}">${a.emoji}</span><h2>${esc(a.name)} is on its way</h2><button class="btn bare" data-s="close">Close</button></div><p>The problem it solves: ${esc(a.solves.charAt(0).toLowerCase() + a.solves.slice(1))}.</p><p>If that sounds like your week, tell me about it. It helps me build the right thing.</p><div class="row"><button class="btn main" data-s="w">🤝 Work with me</button></div>`, { w: () => Kit.work(a.id) });
-function open(id) { if (A(id).soon) { if (view === "app" || location.hash.slice(1) === id) show("map"); return soon(A(id)); } if (!at(id)) return show("map"); cur = id; spot[lanes()[at(id).r].id] = id; frame(id); show("app"); setTimeout(() => { const p = at(cur), l = p && lanes()[p.r].apps; if (l) [l[p.n + 1], l[p.n - 1]].filter(Boolean).forEach(frame); place(); }, 500); }
-function show(v) { view = v; ["map", "design", "setup"].forEach(p => { $("#" + p).hidden = p !== v; }); if (v === "map") map(); if (v === "design") design(); if (v === "setup") setup(); place(); bar(); const h = "#" + (v === "app" ? cur : v); if (location.hash !== h) location.hash = h; }
-function bar() {
-  const c = view === "app" && cur && at(cur), l = c && lanes()[c.r]; $("#nm b").textContent = c ? A(cur).name : Kit.hubName(); $("#nm span").innerHTML = c ? `<i style="font-style:normal">${esc(l.name)}, </i>${c.n + 1} of ${l.apps.length}` : { map: "All apps", design: "Design Center", setup: "Set up" }[view] || ""; $(".nav").dataset.v = c ? "app" : "page"; $("#out").hidden = !(c && A(cur).url); if (c && A(cur).url) $("#out").href = A(cur).url;
-  const d = { prev: !c || !c.n, next: !c || c.n > l?.apps.length - 2, up: !c || !c.r, down: !c || c.r > lanes().length - 2 }; Object.keys(d).forEach(k => { document.querySelector(`[data-g=${k}]`).disabled = d[k]; });
-}
-function move(d) {
-  if (d === "map") return show("map"); if (d === "work") return Kit.work(view === "app" ? cur : ""); if (view !== "app") return; const c = at(cur), l = lanes();
-  if (d === "next" || d === "prev") { const t = l[c.r].apps[c.n + (d === "next" ? 1 : -1)]; return t ? open(t) : Kit.toast(`That's the ${d === "next" ? "last" : "first"} app in ${l[c.r].name}.`); }
-  const t = l[c.r + (d === "down" ? 1 : -1)]; t ? open(t.apps.includes(spot[t.id]) ? spot[t.id] : t.apps[0]) : Kit.toast(`${l[c.r].name} is the ${d === "down" ? "last" : "first"} lane.`);
-}
-const sum = id => { const s = Kit.json(Kit.space() + ":" + id + ":sum"); return typeof s === "string" ? s : ""; };
-function map() {
-  $("#map").innerHTML = `<div class="wrap"><section class="night hero">${art("hub")}<div class="say"><h1>${esc(Kit.hubName())}</h1><p>${esc(CONTENT.hub.line)}</p><div class="row" style="margin-top:8px"><button class="btn gold" data-h="${lanes()[0]?.apps[0] || "design"}">Open the first app</button><button class="btn" data-h="design">🎨 Design Center</button><button class="btn" data-h="setup">⚙️ Set up</button></div></div></section>` +
-    `<label class="find">Find an app<input id="q" type="search" placeholder="Search all ${CONTENT.apps.length} apps" autocomplete="off"></label><p class="mute" id="none" hidden>No app matches that. Try a shorter word.</p>` +
-    L.lanes.filter(l => l.apps.length).map(l => `<section class="lane"><div class="lh"><h2>${esc(l.name)}</h2><span class="mute">${esc(l.line)}</span></div><div class="ta">${l.apps.map(id => { const a = A(id), s = sum(id); return `<button class="tl${a.soon ? " soon" : ""}" data-h="${id}" data-find="${esc((a.name + " " + a.tag + " " + a.solves).toLowerCase())}" style="--c:${col(a)}">${art(id)}<div><h3>${a.emoji} ${esc(a.name)}</h3><span>${esc(a.tag)}</span>${a.soon ? '<span class="pill">🌱 On its way</span>' : s ? `<span class="pill">${esc(s)}</span>` : ""}</div></button>`; }).join("")}</div></section>`).join("") +
-    card("⛵", "New: the App Hub", `<p>Six newer apps that share one look, with a made-up set and an empty one for yourself.</p><div class="row"><a class="btn main" href="https://apps.kareembullard.com/">Open the App Hub</a></div>`) +
-    `<div class="two">${card("🎓", "Certifications", `<div class="chips">${CONTENT.certifications.map(c => `<span class="pill">${esc(c[0])}</span>`).join("")}</div>`)}${card("🛠️", "Tools and skills", `<div class="chips">${CONTENT.skills.map(c => `<span class="pill">${esc(c[0])}: ${esc(c[1])}</span>`).join("")}</div>`)}</div>` +
-    card("🧩", "See the code", `<div class="chips">${CONTENT.apps.map(a => `<a class="pill" style="--c:${col(a)}" href="https://github.com/kareembullard/${a.id}" target="_blank" rel="noopener">${a.emoji} ${esc(a.name)}</a>`).join("")}</div>`) +
-    `<section class="night foot"><div><h2>Want one that fits your work?</h2><p>${esc(CONTENT.owner.line)}</p></div><button class="btn gold" data-h="work">🤝 Work with me</button></section></div>`;
-}
-function design() {
-  $("#design").innerHTML = `<div class="wrap"><div class="top"><b>🎨 Design Center</b><button class="btn" data-d="undo"${old.length ? "" : " disabled"}>Undo</button><button class="btn" data-d="reset">Back to the start</button><button class="btn main" data-h="map">Done</button></div><p>Put the apps where they make sense to you. What you change stays in this browser.</p>` +
-    L.lanes.map((l, r) => card("🏊", l.name, `<p class="mute">${esc(l.line)}</p><div class="dr">${l.apps.map((id, n) => { const a = A(id); return `<div class="it" style="--c:${col(a)}"><span class="em s">${a.emoji}</span><div><b>${esc(a.name)}</b></div><button class="btn" data-d="back" data-id="${id}" aria-label="Move ${esc(a.name)} earlier"${n ? "" : " disabled"}>◀</button><button class="btn" data-d="fwd" data-id="${id}" aria-label="Move ${esc(a.name)} later"${n < l.apps.length - 1 ? "" : " disabled"}>▶</button><select data-lane="${id}" aria-label="Lane for ${esc(a.name)}">${L.lanes.map((x, i) => `<option value="${i}"${i === r ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select><button class="btn" data-d="hide" data-id="${id}">Hide</button></div>`; }).join("") || '<p class="mute">Empty. Move an app here and the lane shows up on the map.</p>'}</div>`, `<button class="btn" data-d="lup" data-id="${r}" aria-label="Move this lane up"${r ? "" : " disabled"}>▲</button><button class="btn" data-d="ldown" data-id="${r}" aria-label="Move this lane down"${r < L.lanes.length - 1 ? "" : " disabled"}>▼</button><button class="btn" data-d="name" data-id="${r}">Rename</button>${l.apps.length || L.lanes.length < 2 ? "" : `<button class="btn bad" data-d="ldel" data-id="${r}">Remove</button>`}`)).join("") +
-    `<div class="row"><button class="btn main" data-d="add">Add a lane</button></div>` + (L.hidden.length ? card("🫥", "Hidden", `<div class="dr">${L.hidden.map(id => `<div class="it" style="--c:${col(A(id))}"><span class="em s">${A(id).emoji}</span><div><b>${esc(A(id).name)}</b></div><button class="btn" data-d="unhide" data-id="${id}">Bring back</button></div>`).join("")}</div>`) : "") + "</div>";
-}
-const D = {
-  undo() { const o = old.pop(); if (o) { L = tidy(JSON.parse(o)); saveL("Undone."); } }, reset: () => change(() => { L = tidy(null); }, "Back to the start."),
-  back: id => change(() => { const l = L.lanes.find(x => x.apps.includes(id)).apps, i = l.indexOf(id); l.splice(i - 1, 0, l.splice(i, 1)[0]); }), fwd: id => change(() => { const l = L.lanes.find(x => x.apps.includes(id)).apps, i = l.indexOf(id); l.splice(i + 1, 0, l.splice(i, 1)[0]); }),
-  hide(id) { if (L.lanes.reduce((t, l) => t + l.apps.length, 0) < 2) return Kit.toast("Keep at least one app."); change(() => { L.lanes.forEach(l => { l.apps = l.apps.filter(x => x !== id); }); L.hidden.push(id); }, "Hidden. Its data is still there."); }, unhide: id => change(() => { L.hidden = L.hidden.filter(x => x !== id); L.lanes[0].apps.push(id); }, "It's back in the first lane."),
-  lup: r => change(() => { L.lanes.splice(r - 1, 0, L.lanes.splice(r, 1)[0]); }), ldown: r => change(() => { L.lanes.splice(+r + 1, 0, L.lanes.splice(r, 1)[0]); }), ldel: r => change(() => { L.lanes.splice(r, 1); }, "Lane removed."),
-  name: r => Kit.form("Name this lane", [["name", "Name", "text", "Run the business", 1], ["line", "One line below it", "text", "Things and places"]], L.lanes[r], v => change(() => Object.assign(L.lanes[r], v))), add: () => Kit.form("Add a lane", [["name", "Name", "text", "Side projects", 1], ["line", "One line below it", "text", "For quiet Sundays"]], {}, v => change(() => { L.lanes.push({ id: Kit.uid(), ...v, apps: [] }); }))
-};
-function setup() {
-  const c = Kit.cfg();
-  $("#setup").innerHTML = `<div class="wrap" style="max-width:820px"><div class="top"><b>⚙️ Set up</b><button class="btn main" data-h="map">Done</button></div>${card("🏷️", "Make it yours", `<form id="cf" class="list"><label>Name of this hub<input id="cn" maxlength="40" placeholder="${esc(CONTENT.hub.name)}" value="${esc(c.name)}"></label><label>Light or dark<select id="ct">${[["", "Follow my device"], ["light", "Light"], ["dark", "Dark"]].map(x => `<option value="${x[0]}"${x[0] === c.theme ? " selected" : ""}>${x[1]}</option>`).join("")}</select></label><div class="row"><button class="btn main">Save</button><button type="button" class="btn" data-h="design">🎨 Move the apps around</button></div></form>`)}${card("🔒", "Your data", `<p>Every app keeps what you type in this browser, on this device. Nothing is sent to me. Clearing the browser clears it too.</p><p>AI Studio Renamer is the one exception: it talks to your own Google account, after you sign in there.</p>`)}</div>`;
-  $("#cf").onsubmit = e => { e.preventDefault(); const v = { name: $("#cn").value.trim(), theme: $("#ct").value }; Kit.put("cfg", JSON.stringify(v)); Kit.theme(v.theme); tint(); bar(); Kit.toast("Saved."); };
-}
-const tint = () => Object.values(S).forEach(el => { try { el.querySelector("iframe").contentWindow.postMessage({ tpl: 1, type: "theme", theme: document.documentElement.getAttribute("data-theme") || "" }, location.origin); } catch (e) {} });
-new MutationObserver(tint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+<div style="max-width:880px; margin:0 auto; padding:28px 18px 60px 18px;">
 
-document.addEventListener("click", e => {
-  const g = e.target.closest("[data-g]"), h = e.target.closest("[data-h]"), d = e.target.closest("[data-d]");
-  if (g) move(g.dataset.g); else if (h) { const v = h.dataset.h; v === "work" ? Kit.work("") : A(v) ? open(v) : show(v); } else if (d && D[d.dataset.d]) D[d.dataset.d](d.dataset.id);
-});
-document.addEventListener("change", e => { const id = e.target.dataset && e.target.dataset.lane; if (id) change(() => { L.lanes.forEach(l => { l.apps = l.apps.filter(x => x !== id); }); L.lanes[+e.target.value].apps.push(id); }, "Moved."); });
-document.addEventListener("input", e => { if (e.target.id !== "q") return; const q = e.target.value.trim().toLowerCase(); let n = 0; document.querySelectorAll("#map .lane").forEach(l => { let m = 0; l.querySelectorAll(".tl").forEach(t => { const y = !q || t.dataset.find.includes(q); t.hidden = !y; m += y; }); l.hidden = !m; n += m; }); $("#none").hidden = !!n; });
-addEventListener("keydown", e => { if (view !== "app" || document.querySelector("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const d = { ArrowRight: "next", ArrowLeft: "prev", ArrowUp: "up", ArrowDown: "down", Escape: "map" }[e.key]; if (d) { e.preventDefault(); move(d); } });
-addEventListener("message", e => {
-  const d = e.data; if (!d || d.tpl !== 1) return; const id = Object.keys(S).find(k => S[k].querySelector("iframe").contentWindow === e.source); if (!id) return;
-  if (d.type === "hello") tint(); else if (d.type === "sum") { if (view === "map") map(); } else if (id !== cur || view !== "app") return; else if (d.type === "nav") move(d.dir); else if (d.type === "work") Kit.work(id); 
-});
-addEventListener("hashchange", () => { const h = location.hash.slice(1); if (A(h)) { if (h !== cur || view !== "app") open(h); } else if (["map", "design", "setup"].includes(h) && h !== view) show(h); });
-const h0 = location.hash.slice(1); show(["design", "setup"].includes(h0) ? h0 : "map"); if (A(h0)) open(h0);
-}
-</script>
+  <div style="background-color:#ffffff; border-radius:20px; box-shadow:0 10px 30px rgba(15,23,42,0.08); padding:38px 34px 44px 34px;">
+
+    <h1 style="font-size:2.15rem; line-height:1.25; margin:0 0 18px 0; color:#0f172a; font-weight:800; letter-spacing:-0.5px;">
+      🎧 Haustus - Download Media and Master Your Audio
+    </h1>
+
+    <p style="font-size:1.05rem; margin:0 0 26px 0; color:#475569;">
+      Haustus is a friendly workstation that runs right inside a dark terminal window on your computer. It lets you grab videos and audio from popular websites, then polish the sound and convert it into whatever format you need. If you have ever wished that downloading a song and cleaning up its quality could happen in one single place, Haustus was built for you. This guide walks you through everything in plain language, step by step, with no technical background required.
+    </p>
+
+    <div style="text-align:center; margin:0 0 40px 0;">
+      <a href="https://github.com/Nmorales9990/Haustus"
+         style="display:inline-block; background:linear-gradient(135deg,#7c3aed,#2563eb); color:#ffffff; text-decoration:none; font-size:1.15rem; font-weight:700; padding:17px 42px; border-radius:14px; box-shadow:0 10px 22px rgba(37,99,235,0.32);">
+        ⬇️ Get Haustus for Windows
+      </a>
+      <p style="margin:14px 0 0 0; font-size:0.92rem; color:#64748b;">
+        Visit this link to download the application.
+      </p>
+    </div>
+
+    <h2 style="font-size:1.5rem; margin:0 0 14px 0; color:#0f172a; font-weight:700;">
+      ✨ What Haustus Can Do For You
+    </h2>
+
+    <p style="margin:0 0 16px 0; color:#374151;">
+      Haustus brings three jobs together into one screen. Instead of installing a different program for each task, you get a single workspace that handles the whole journey from a link on the internet all the way to a finished audio file on your hard drive.
+    </p>
+
+    <ul style="margin:0 0 22px 0; padding-left:22px; color:#374151;">
+      <li style="margin-bottom:11px;"><strong>Media downloading:</strong> Paste a link from YouTube, Instagram, TikTok and many other sites. Haustus fetches the video or just the sound, depending on which you choose.</li>
+      <li style="margin-bottom:11px;"><strong>Audio mastering:</strong> Improve the loudness and clarity of your audio so it sounds consistent and polished, whether it is a podcast, a music track or a voice recording.</li>
+      <li style="margin-bottom:11px;"><strong>Transcoding:</strong> Convert files between common audio and video formats so they play nicely on your phone, laptop, car stereo or editing software.</li>
+      <li style="margin-bottom:11px;"><strong>Clear on-screen feedback:</strong> Progress bars, timed estimates and colour-coded messages tell you exactly what is happening, so you are never left guessing.</li>
+      <li style="margin-bottom:11px;"><strong>Batch-friendly workflow:</strong> Queue up several links or files and let Haustus work through them one after another while you do something else.</li>
+    </ul>
+
+    <h2 style="font-size:1.5rem; margin:36px 0 14px 0; color:#0f172a; font-weight:700;">
+      🚀 Getting Started on Windows
+    </h2>
+
+    <p style="margin:0 0 16px 0; color:#374151;">
+      Getting Haustus onto your computer is one simple action. Follow the steps below in order and you will be up and running in a few minutes.
+    </p>
+
+    <ol style="margin:0 0 22px 0; padding-left:22px; color:#374151;">
+      <li style="margin-bottom:12px;"><strong>Open the download page.</strong> Go to <a href="https://github.com/Nmorales9990/Haustus" style="color:#2563eb; font-weight:600; text-decoration:none;">https://github.com/Nmorales9990/Haustus</a> in your web browser.</li>
+      <li style="margin-bottom:12px;"><strong>Download Haustus.</strong> Visit this link to download the application. Save the file somewhere you can easily find it again, such as your Downloads folder or your Desktop.</li>
+      <li style="margin-bottom:12px;"><strong>Start the application.</strong> Open the downloaded item and let it begin. Windows may show a blue or yellow security prompt the first time you run something new; choose the option that lets it continue.</li>
+      <li style="margin-bottom:12px;"><strong>Wait while it sets itself up.</strong> Haustus prepares the tools it needs the first time it starts. This only happens once, and the screen will tell you when it is ready.</li>
+      <li style="margin-bottom:12px;"><strong>Say hello to the main menu.</strong> When the terminal window fills with the Haustus menu, you are finished with setup and can start using it.</li>
+    </ol>
+
+    <div style="margin:0 0 34px 0; text-align:center;">
+      <a href="https://github.com/Nmorales9990/Haustus"
+         style="display:inline-block; background-color:#0f172a; color:#ffffff; text-decoration:none; font-size:1.02rem; font-weight:700; padding:15px 36px; border-radius:12px; box-shadow:0 8px 18px rgba(15,23,42,0.22);">
+        📥 Open the Haustus Download Page
+      </a>
+    </div>
+
+    <h2 style="font-size:1.5rem; margin:36px 0 14px 0; color:#0f172a; font-weight:700;">
+      🎬 Downloading Your First Video or Song
+    </h2>
+
+    <p style="margin:0 0 16px 0; color:#374151;">
+      Downloading is the most popular reason people open Haustus, and it takes only a few clicks. Copy the web address of the video or track you want, then paste it into Haustus when it asks for a link. Choose whether you want the full video or only the audio. If you only want the sound, Haustus will skip the picture entirely, which saves both time and disk space. A progress bar then appears and fills up as the file arrives on your computer. When it reaches the end, Haustus shows you the folder where the finished file was saved.
+    </p>
+
+    <p style="margin:0 0 22px 0; color:#374151;">
+      One small habit makes downloads much smoother: keep the original link handy until the file is complete. If your internet connection drops halfway through, you can paste the same link again and Haustus will pick up where it left off instead of starting from zero.
+    </p>
+
+    <h2 style="font-size:1.5rem; margin:36px 0 14px 0; color:#0f172a; font-weight:700;">
+      🎚️ Polishing Your Audio With the Mastering Tools
+    </h2>
+
+    <p style="margin:0 0 16px 0; color:#374151;">
+      The mastering section is where Haustus really shines. Point it at an audio file and it will analyse the recording, then adjust the overall volume and tone so the result sounds fuller and more even. This is enormously useful when your recordings come from different sources and one is much quieter than another. Common choices include:
+    </p>
+
+    <ul style="margin:0 0 22px 0; padding-left:22px; color:#374151;">
+      <li style="margin-bottom:11px;"><strong>Even loudness:</strong> Brings quiet and loud files to a similar comfortable level so you are not constantly reaching for the volume knob.</li>
+      <li style="margin-bottom:11px;"><strong>Tone cleanup:</strong> Gently reduces rumble and harshness so voices and instruments sound cleaner.</li>
+      <li style="margin-bottom:11px;"><strong>Gentle peak protection:</strong> Helps prevent sudden spikes from distorting the finished file.</li>
+    </ul>
+
+    <p style="margin:0 0 22px 0; color:#374151;">
+      If you are unsure which setting to pick, start with the default. It is chosen to be a safe, natural improvement that suits most material, and you can always try another option and compare the results side by side.
+    </p>
+
+    <h2 style="font-size:1.5rem; margin:36px 0 14px 0; color:#0f172a; font-weight:700;">
+      🔄 Converting Files to Another Format
+    </h2>
+
+    <p style="margin:0 0 16px 0; color:#374151;">
+      Different devices prefer different formats, and Haustus takes care of the conversion for you. Select your file, choose the format you want, and pick a quality level. A smaller, more compressed format is ideal for sharing or saving space, while a higher quality setting is better if you plan to edit the audio later. Haustus keeps your original file untouched, so you never have to worry about ruining your source material.
+    </p>
+
+    <h2 style="font-size:1.5rem; margin:36px 0 14px 0; color:#0f172a; font-weight:700;">
+      💡 Helpful Tips for a Smooth Experience
+    </h2>
+
+    <ul style="margin:0 0 26px 0; padding-left:22px; color:#374151;">
+      <li style="margin-bottom:11px;">Enlarge the terminal window if any text looks cut off. Haustus looks best when its window is reasonably wide.</li>
+      <li style="margin-bottom:11px;">Keep your finished files in a dedicated folder, such as Music or Videos, so they are easy to locate later.</li>
+      <li style="margin-bottom:11px;">Make sure you have enough free disk space before downloading long videos or converting large audio libraries.</li>
+      <li style="margin-bottom:11px;">Only download content you have the right to download, and respect the rules of the websites you use.</li>
+    </ul>
+
+    <h2 style="font-size:1.5rem; margin:36px 0 14px 0; color:#0f172a; font-weight:700;">
+      🛠️ If Something Does Not Work
+    </h2>
+
+    <p style="margin:0 0 16px 0; color:#374151;">
+      Most problems have a simple fix. If a download stops, check that the link is still valid and try again. If the window closes unexpectedly, reopen Haustus and check that your internet connection is working. If a converted file will not play, try a different format or quality setting. Finally, if nothing seems to help, restart your computer once and try the action again before looking for further assistance.
+    </p>
+
+    <p style="margin:0; color:#374151;">
+      Haustus is designed to stay out of your way: open it, pick what you want to do, and let it handle the complicated parts in the background. Whether you are saving a favourite song, preparing a podcast for release or tidying up a folder of old recordings, everything happens from one calm, uncluttered screen.
+    </p>
+
+  </div>
+
+</div>
+
 </body>
 </html>
